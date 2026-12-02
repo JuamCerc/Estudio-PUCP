@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pitagorín · Estudio y Auditoría Escolar</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="app-root" class="app-root">
+    <!-- Pantalla de inicio de sesión -->
+    <section id="login-screen" class="login-screen" aria-labelledby="login-title">
+      <div class="login-card">
+        <header class="login-header">
+          <span class="brand-badge">Pitagorín</span>
+          <h1 id="login-title" class="login-title">Acceso de Estudio</h1>
+          <p class="login-subtitle">Selecciona tu perfil e ingresa tu PIN numérico.</p>
+        </header>
+
+        <form id="login-form" class="login-form" novalidate>
+          <fieldset class="role-fieldset">
+            <legend class="field-label">Perfil</legend>
+            <div id="role-selector" class="role-grid" role="radiogroup" aria-label="Selector de perfil">
+              <button
+                type="button"
+                class="role-card is-selected"
+                data-role="preu"
+                aria-pressed="true"
+              >
+                <span class="role-card-title">Preuniversitario</span>
+                <span class="role-card-desc">Estudio PUCP y tutoría</span>
+              </button>
+
+              <button
+                type="button"
+                class="role-card"
+                data-role="hermana"
+                aria-pressed="false"
+              >
+                <span class="role-card-title">Hermana 4° Sec</span>
+                <span class="role-card-desc">Mis Tareas de Hoy</span>
+              </button>
+            </div>
+          </fieldset>
+
+          <div class="field-group">
+            <label for="pin-input" class="field-label">PIN numérico</label>
+            <input
+              id="pin-input"
+              name="pin"
+              type="password"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              maxlength="8"
+              autocomplete="current-password"
+              placeholder="Ingresa tu PIN"
+              class="pin-input"
+              required
+            >
+          </div>
+
+          <p id="login-error" class="login-error" role="alert" aria-live="polite" hidden></p>
+
+          <button type="submit" id="login-submit" class="btn-primary">Ingresar</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Aplicación autenticada -->
+    <div id="app-shell" class="app-shell" hidden>
+      <header id="app-header" class="app-header">
+        <div class="header-inner">
+          <div class="header-brand">
+            <span class="brand-badge">Pitagorín</span>
+            <span id="active-user-badge" class="user-badge"></span>
+          </div>
+
+          <nav id="app-nav" class="app-nav" aria-label="Navegación principal"></nav>
+
+          <div class="header-actions">
+            <button type="button" id="logout-btn" class="btn-secondary">Cerrar sesión</button>
+          </div>
+        </div>
+      </header>
+
+      <main id="app-main" class="app-main">
+        <section id="view-pucp" class="view-container" aria-label="Mi Estudio PUCP" hidden></section>
+        <section id="view-tutor" class="view-container" aria-label="Auditar Hermana 4° Sec" hidden></section>
+        <section id="view-hermana" class="view-container" aria-label="Mis Tareas de Hoy" hidden></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Contenedor fijo para modales de video -->
+  <div id="video-modal-root" class="video-modal-root" aria-live="polite" hidden></div>
+
+  <script src="js/store.js"></script>
+  <script src="js/video-player.js"></script>
+  <script src="js/data-pucp.js"></script>
+  <script src="js/pucp.js"></script>
+  <script src="js/tutor.js"></script>
+  <script src="js/hermana.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
